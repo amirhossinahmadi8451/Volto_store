@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061a35"><title>مدیریت VOLTO</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--navy:#061a35;--blue:#08a9f4;--ink:#10243d;--muted:#6b7b90;--line:#e2eaf2}
+*{box-sizing:border-box}body{margin:0;background:#edf3f9;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+header{background:var(--navy);color:#fff;padding:17px 18px;box-shadow:0 4px 18px #061a3522}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}.brand small{display:block;color:#47c2ff;font-size:9px;letter-spacing:3px;margin-top:-5px}
+main{max-width:1100px;margin:24px auto;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #0b31550a}
+.login{max-width:430px;margin:7vh auto}.login h1{font-size:21px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.9}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+input,select{width:100%;border:1px solid #ccd8e5;border-radius:11px;padding:12px;background:#fbfdff;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #08a9f41a}
+button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#032344}.secondary{background:#eaf1f8;color:#173554}.danger{background:#fff0f0;color:#a52d2d}
+.full{width:100%;margin-top:17px}.hidden{display:none!important}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar h1{margin:0;font-size:22px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#f1f7fc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.stat b{font-size:19px;display:block;color:var(--navy)}
+.orders{display:grid;gap:12px}.order{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}
+.orderhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.orderid{font-weight:800;color:#09284a}.date{font-size:12px;color:var(--muted)}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin:12px 0;font-size:13px;line-height:1.9}
+.details div{overflow-wrap:anywhere}.details strong{color:#52657c;font-weight:600}
+.address{grid-column:1/-1;background:#f6f9fc;padding:8px 10px;border-radius:9px}
+.statusrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:11px}
+.statusrow select{width:auto;min-width:170px;padding:8px 10px;font-size:13px}
+.status{font-size:12px;padding:5px 10px;border-radius:20px;background:#edf3f9;color:#27415f}
+.message{margin-top:12px;font-size:13px;color:#0c7048;min-height:20px}.error{color:#b42318}
+.empty{text-align:center;padding:35px;color:var(--muted);background:#f8fbfe;border-radius:13px}
+@media(max-width:600px){main{margin:15px auto;padding:0 9px}.panel{padding:14px}.details{grid-template-columns:1fr}.address{grid-column:auto}.toolbar h1{font-size:19px}.order{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">VOLTO<small>پنل مدیریت سفارش‌ها</small></div><div id="headerActions" class="hidden"><button class="secondary" id="logoutBtn">خروج</button></div></div></header>
+<main>
+<section class="panel login" id="loginPanel">
+<h1>ورود مدیر</h1><p class="muted">برای مشاهده سفارش‌ها، با شماره موبایل و رمز عبور مدیر وارد شو.</p>
+<form id="loginForm">
+<label for="phone">شماره موبایل</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required>
+<label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+<button class="primary full" id="loginBtn" type="submit">ورود به پنل</button>
+</form><div class="message" id="loginMessage" role="status"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="toolbar"><h1>سفارش‌های دریافتی</h1><div><button class="secondary" id="refreshBtn">به‌روزرسانی</button></div></div>
+<div class="stats"><div class="stat"><b id="totalCount">۰</b>کل سفارش‌های نمایش‌داده‌شده</div><div class="stat"><b id="pendingCount">۰</b>در انتظار بررسی</div></div>
+<div class="orders" id="orders"><div class="empty">در حال دریافت سفارش‌ها…</div></div>
+<div class="message" id="dashboardMessage" role="status"></div>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://wvtnsjtpuhtswtmekuwf.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2dG5zanRwdWh0c3d0bWVrdWdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDIwNjYsImV4cCI6MjExNDE3ODA2Nn0.MesB1C3yXkYdNDkG3UIx8Bb4suiploZl_3P-JYelHfs'; 
+const client=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const statusLabels={pending:'در انتظار بررسی',confirmed:'تأیید شده',preparing:'در حال آماده‌سازی',sent:'ارسال شده',delivered:'تحویل شده',cancelled:'لغو شده'};
+function digits(s){const fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';return String(s||'').replace(/[۰-۹٠-٩]/g,d=>{let i=fa.indexOf(d);return String(i<0?ar.indexOf(d):i)}).replace(/[\s()-]/g,'')}
+function normalizePhone(v){let p=digits(v);if(p.startsWith('+'))return p;if(p.startsWith('0098'))return '+'+p.slice(2);if(p.startsWith('98'))return '+'+p;if(p.startsWith('09')&&p.length===11)return '+98'+p.slice(1);if(p.startsWith('9')&&p.length===10)return '+98'+p;return p}
+function showLogin(){ $('loginPanel').classList.remove('hidden');$('dashboard').classList.add('hidden');$('headerActions').classList.add('hidden') }
+function showDashboard(){ $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('headerActions').classList.remove('hidden') }
+function say(id,text,isError=false){$(id).textContent=text;$(id).classList.toggle('error',isError)}
+async function requireAdmin(){const {data:{user}}=await client.auth.getUser();if(!user)return false;if(user.app_metadata?.role!=='admin'){await client.auth.signOut();say('loginMessage','این حساب دسترسی مدیریت ندارد.',true);return false}return true}
+async function loadOrders(){say('dashboardMessage','در حال دریافت سفارش‌ها…');$('orders').innerHTML='<div class="empty">در حال دریافت سفارش‌ها…</div>';const {data,error}=await client.rpc('get_volto_admin_orders');if(error){say('dashboardMessage','دریافت سفارش‌ها انجام نشد: '+error.message,true);return}
+const rows=data||[];$('totalCount').textContent=rows.length.toLocaleString('fa-IR');$('pendingCount').textContent=rows.filter(o=>o.status==='pending').length.toLocaleString('fa-IR');
+if(!rows.length){$('orders').innerHTML='<div class="empty">هنوز سفارشی ثبت نشده است.</div>';say('dashboardMessage','');return}
+$('orders').innerHTML=rows.map(o=>{const dt=o.created_at?new Date(o.created_at).toLocaleString('fa-IR'):'—';const options=Object.entries(statusLabels).map(([v,l])=>'<option value="'+v+'" '+(o.status===v?'selected':'')+'>'+l+'</option>').join('');return '<article class="order" data-id="'+o.id+'"><div class="orderhead"><div class="orderid">سفارش شماره '+String(o.order_number??'—').toLocaleString('fa-IR')+'</div><div class="date">'+dt+'</div></div><div class="details"><div><strong>مشتری:</strong> '+esc(o.customer_name||'—')+'</div><div><strong>شماره تماس:</strong> '+esc(o.phone||'—')+'</div><div><strong>شهر:</strong> '+esc(o.city||'—')+'</div><div><strong>مبلغ:</strong> '+Number(o.total_toman||0).toLocaleString('fa-IR')+' تومان</div><div class="address"><strong>نشانی:</strong> '+esc(o.delivery_address||'—')+'</div><div><strong>پرداخت:</strong> '+(o.payment_method==='card_to_card'?'کارت‌به‌کارت':'پرداخت در محل')+'</div><div><strong>وضعیت پرداخت:</strong> '+esc(o.payment_status||'—')+'</div>'+(o.note?'<div class="address"><strong>توضیحات:</strong> '+esc(o.note)+'</div>':'')+'</div><div class="statusrow"><span class="status">'+(statusLabels[o.status]||esc(o.status||'نامشخص'))+'</span><select aria-label="تغییر وضعیت سفارش">'+options+'</select><button class="primary saveStatus">ثبت وضعیت</button></div></article>'}).join('');
+document.querySelectorAll('.saveStatus').forEach(btn=>btn.addEventListener('click',async()=>{const card=btn.closest('.order'),id=card.dataset.id,st=card.querySelector('select').value;btn.disabled=true;btn.textContent='…';const {error}=await client.rpc('update_volto_order_status',{p_order_id:id,p_status:st});btn.disabled=false;btn.textContent='ثبت وضعیت';if(error){say('dashboardMessage','تغییر وضعیت انجام نشد: '+error.message,true);return}say('dashboardMessage','وضعیت سفارش به‌روزرسانی شد.');await loadOrders()}));
+say('dashboardMessage','');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='در حال ورود…';say('loginMessage','');const phone=normalizePhone($('phone').value),password=$('password').value;const {error}=await client.auth.signInWithPassword({phone,password});btn.disabled=false;btn.textContent='ورود به پنل';if(error){say('loginMessage','ورود انجام نشد؛ شماره موبایل یا رمز عبور را بررسی کن.',true);return}if(!await requireAdmin()){showLogin();return}showDashboard();await loadOrders()});
+$('refreshBtn').addEventListener('click',loadOrders);
+$('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();showLogin();say('loginMessage','از پنل خارج شدی.')});
+(async()=>{if(await requireAdmin()){showDashboard();await loadOrders()}else showLogin()})();
+</script>
+</body></html>
