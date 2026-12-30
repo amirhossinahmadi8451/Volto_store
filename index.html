@@ -7,6 +7,69 @@
 .products{background:#fff;border-radius:22px;padding:15px;margin:12px 0 18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0;font-size:22px}.sectionhead a{color:#17385e;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.product{border:1px solid #e1e6ed;border-radius:15px;padding:9px;text-align:center;min-width:0}.visual{height:115px;display:grid;place-items:center;background:linear-gradient(145deg,#f7fbff,#e7eef7);border-radius:11px;margin-bottom:7px}.visual .bulb{transform:scale(.7);height:145px}.visual .bar{transform:scale(.8)}.visual .ip{width:140px;height:54px;border-radius:30px;background:linear-gradient(#fff,#d5e0ec);box-shadow:0 8px 14px #7f91a755}.product h3{font-size:13px;line-height:1.7;min-height:44px;margin:5px 0}.price{font-weight:800;margin:4px 0 7px}.add{background:#082447;color:white;border-radius:24px;padding:7px 9px;width:100%;font-size:12px}.footer{background:var(--d);color:#fff;padding:25px 0 80px;margin-top:18px}.foot{display:flex;align-items:center;justify-content:space-between}.foot p{color:#bdcde0}.mobile{display:none}.toast{position:fixed;bottom:20px;left:20px;background:#052345;color:white;padding:12px 18px;border-radius:12px;opacity:0;z-index:9}.toast.show{opacity:1}
 .checkout{display:none;position:fixed;inset:0;background:#00152bd9;z-index:20;align-items:center;justify-content:center;padding:12px}.checkout.open{display:flex}.checkoutbox{background:#fff;color:#071a35;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:18px}.checkoutbox h2{margin:0 0 12px}.checkoutbox label{display:block;font-size:13px;font-weight:700;margin:9px 0 4px}.checkoutbox input,.checkoutbox textarea{width:100%;border:1px solid #ccd7e4;border-radius:10px;padding:10px;background:#f8fbff}.checkoutbox textarea{min-height:65px}.paychoice{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.paychoice label{display:flex;align-items:center;gap:6px;border:1px solid #d5e0eb;border-radius:10px;padding:9px}.paychoice input{width:auto}.bankinfo{display:none;background:#eef6ff;border-radius:12px;padding:12px;margin:10px 0;line-height:2}.bankinfo.show{display:block}.checkoutactions{display:flex;gap:8px;margin-top:12px}.checkoutactions button{flex:1;padding:11px;border-radius:10px;font-weight:800}.primary{background:#08a9f4;color:#032343}.secondary{background:#e8eef5;color:#09213e}.orderlines{background:#f4f7fb;padding:10px;border-radius:10px;margin:10px 0;font-size:13px;line-height:1.9}
 @media(max-width:760px){.wrap{padding:0 8px}.top .wrap{height:37px;font-size:10px}.headin{min-height:65px;gap:8px;flex-wrap:wrap;padding:7px 0}.logo{font-size:27px;gap:4px}.mark{font-size:35px}.logo small{font-size:8px;letter-spacing:2px}.search{order:3;max-width:none;flex-basis:100%}.search input{padding:10px 42px}.icons{margin-right:auto;gap:8px;font-size:21px}.hero{grid-template-columns:1fr;min-height:255px;padding:18px;text-align:center}.hero .logo{justify-content:center;font-size:36px}.hero h1{font-size:19px}.art{transform:scale(.78);height:130px}.benefits{grid-template-columns:1fr 1fr;padding:12px 6px;gap:10px}.benefit{border:0;justify-content:flex-start;padding-right:7px}.benefit b{font-size:12px}.benefit small{font-size:10px}.benefit i{font-size:22px}.cat{min-height:122px;padding:10px}.cat h2{font-size:15px}.cat button{padding:6px 14px;font-size:11px}.catart{font-size:40px}.audience{gap:7px}.aud{padding:10px;min-height:145px;display:block;text-align:center}.symbol{font-size:30px}.aud h2{font-size:15px}.aud p{font-size:10px}.aud button{font-size:10px;padding:6px 9px}.sectionhead h2{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product:last-child{display:none}.visual{height:100px}.product h3{font-size:11px}.foot{display:block;text-align:center}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--d);color:white;z-index:8;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #00152b55}.mobile a{color:white;text-decoration:none;text-align:center;font-size:10px}.mobile b{display:block;font-size:21px}}
+
+/* Reference-layout refinement: VOLTO screenshot */
+.top{font-size:12px}
+.top .wrap{height:36px}
+.headin{min-height:72px;gap:16px}
+.logo{font-size:35px}
+.hero{margin-top:10px;min-height:225px;border-radius:15px;padding:18px 4%;position:relative}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,#03132955)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:22px}
+.hero p{font-size:13px}
+.hero .logo{font-size:42px}
+.art{gap:9px}
+.bulb{transform:scale(.88)}
+.panel{width:112px;height:128px}
+.bar{width:145px}
+.benefits{margin:10px 0 12px;border-radius:13px;padding:11px 6px}
+.benefit{gap:7px}
+.cats{direction:ltr;gap:8px}
+.cat{direction:rtl;min-height:112px;border-radius:13px;padding:10px 16px;background:linear-gradient(120deg,#d9ebff,#a8c8e9);box-shadow:inset 0 1px 0 #fff}
+.cat h2{font-size:17px}
+.catart{font-size:48px}
+.cat.wide{min-height:100px}
+.audience{direction:ltr;margin:10px 0;gap:8px}
+.aud{direction:rtl;min-height:112px;border-radius:13px;padding:12px 16px}
+.aud h2{font-size:20px}
+.products{padding:10px;border-radius:15px;margin-top:10px}
+.sectionhead h2{font-size:19px}
+.product{border-radius:12px;padding:7px}
+.visual{height:95px}
+.product h3{font-size:12px}
+.add{font-size:11px}
+.footer{padding:18px 0 70px}
+@media(max-width:760px){
+ .top .wrap{height:32px}
+ .headin{min-height:58px}
+ .hero{min-height:190px;margin-top:8px;padding:12px;grid-template-columns:1fr 1fr;text-align:right}
+ .hero .logo{justify-content:flex-start;font-size:30px}
+ .hero h1{font-size:16px;margin:6px 0}
+ .hero p{font-size:10px;margin:4px 0 8px}
+ .hero .cta{font-size:10px;padding:7px 13px}
+ .art{transform:scale(.68);height:125px;min-width:0}
+ .benefits{margin:8px 0 10px;padding:9px 5px}
+ .benefit b{font-size:11px}
+ .benefit small{font-size:9px}
+ .cat{min-height:91px;padding:7px 9px}
+ .cat h2{font-size:13px;margin-bottom:6px}
+ .cat button{font-size:10px;padding:5px 12px}
+ .catart{font-size:34px}
+ .cat.wide{min-height:82px}
+ .aud{min-height:105px;padding:8px 7px}
+ .aud h2{font-size:13px}
+ .aud p{font-size:9px;margin:2px 0 6px}
+ .aud button{font-size:9px;padding:5px 8px}
+ .symbol{font-size:28px}
+ .products{padding:8px}
+ .sectionhead h2{font-size:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .visual{height:88px}
+ .product h3{font-size:10px;min-height:38px}
+ .price{font-size:11px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>☎ پشتیبانی و مشاوره در واتساپ <strong>●</strong> <a href="tel:09966958451">09966958451</a></span><span>✔ روشنایی مطمئن، کیفیت ماندگار</span></div></div>
 <header class="head"><div class="wrap headin"><a class="logo" href="#"><span class="mark">V</span><span>VOLTO<small>LED LIGHTING</small></span></a><div class="search"><span>⌕</span><input id="search" placeholder="جستجو در محصولات..."></div><div class="icons"><button onclick="showCart()">🛒<span class="count" id="count">0</span></button><button onclick="notify('حساب کاربری به‌زودی فعال می‌شود')">♙</button><button onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">☰</button></div></div></header>
